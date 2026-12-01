@@ -29,6 +29,19 @@
     "test": null
   },
   {
+    "path": "docs/todo/done/product/victory-panel.md",
+    "slug": "victory-panel",
+    "title": "Show results after defeating Storm Shogun",
+    "status": "done",
+    "area": "product",
+    "due": null,
+    "updated": "2026-12-01",
+    "owner": "agent",
+    "brief": "Fly v12 at 8357544 verified the score, campaign replay and checkpoint retry on desktop and mobile.",
+    "refs": [],
+    "test": null
+  },
+  {
     "path": "docs/todo/product/boss-pacing.md",
     "slug": "boss-pacing",
     "title": "Tune Storm Shogun pacing after a manual playtest",
@@ -38,19 +51,6 @@
     "updated": "2026-12-01",
     "owner": "agent",
     "brief": "Collect player feedback or a repeated failure before changing encounter timings.",
-    "refs": [],
-    "test": null
-  },
-  {
-    "path": "docs/todo/product/victory-panel.md",
-    "slug": "victory-panel",
-    "title": "Show results after defeating Storm Shogun",
-    "status": "next",
-    "area": "product",
-    "due": null,
-    "updated": "2026-12-01",
-    "owner": "agent",
-    "brief": "Local desktop and mobile checks passed. Verify the panel on the deployed Fly revision.",
     "refs": [],
     "test": null
   }

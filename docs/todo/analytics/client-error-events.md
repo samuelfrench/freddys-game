@@ -19,3 +19,5 @@ test: null
 The game sends the two existing Traffic Report event names with the fixed category `Error`. It sends no exception text, stack, URL or rejection value. Browser QA intercepted analytics requests and checked the actual data-layer entries. Coffee’s November 23–29 report returned these exact two event names across 14 rows. Freddy’s same-window baseline returned `available` with zero rows before capture shipped. The portable daily collector queries by host and these two event names, so there is no custom-dimension change here.
 
 Read Freddy’s `.ga4.clientErrors.windows["7d"].errorDaily` in the existing Traffic Report snapshot once the dates cover the first full post-release day. Record source status, date range, and event rows. An empty complete series means no events were recorded for the covered dates.
+
+Fly v12 deployed `8357544` on December 1. Live desktop and mobile browsers each queued the two expected event names with only `event_category: 'Error'`. Analytics calls were intercepted for these tests. Use the December 4 daily report or the next ordinary run covering December 2 for provider-side measurement.
