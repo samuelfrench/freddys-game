@@ -1,0 +1,57 @@
+[
+  {
+    "path": "docs/todo/analytics/client-error-events.md",
+    "slug": "client-error-events",
+    "title": "Emit browser error events for Traffic Report",
+    "status": "now",
+    "area": "analytics",
+    "due": null,
+    "updated": "2026-12-01",
+    "owner": "agent",
+    "brief": "Instrument the two event types and verify the first full post-release period.",
+    "refs": [],
+    "test": null
+  },
+  {
+    "path": "docs/todo/done/process/original-campaign.md",
+    "slug": "original-campaign",
+    "title": "Ship the original campaign, HUD and deployment guard",
+    "status": "done",
+    "area": "process",
+    "due": null,
+    "updated": "2026-12-01",
+    "owner": "agent",
+    "brief": "Preserved the completed checklist verbatim in TODO-archive.md.",
+    "refs": [
+      "TODO-archive.md",
+      "f396f72"
+    ],
+    "test": null
+  },
+  {
+    "path": "docs/todo/product/boss-pacing.md",
+    "slug": "boss-pacing",
+    "title": "Tune Storm Shogun pacing after a manual playtest",
+    "status": "idea",
+    "area": "product",
+    "due": null,
+    "updated": "2026-12-01",
+    "owner": "agent",
+    "brief": "Collect player feedback or a repeated failure before changing encounter timings.",
+    "refs": [],
+    "test": null
+  },
+  {
+    "path": "docs/todo/product/victory-panel.md",
+    "slug": "victory-panel",
+    "title": "Show results after defeating Storm Shogun",
+    "status": "now",
+    "area": "product",
+    "due": null,
+    "updated": "2026-12-01",
+    "owner": "agent",
+    "brief": "Show the final score and offer checkpoint retry and campaign replay.",
+    "refs": [],
+    "test": null
+  }
+]

@@ -1,0 +1,19 @@
+name: TODO contract
+on:
+  push:
+    branches: [main]
+    paths: ['TODO.md', 'TODO-archive.md', 'docs/todo/**', 'scripts/todo/**', '.github/workflows/todo.yml']
+  pull_request:
+    paths: ['TODO.md', 'TODO-archive.md', 'docs/todo/**', 'scripts/todo/**', '.github/workflows/todo.yml']
+permissions:
+  contents: read
+jobs:
+  todo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test scripts/todo/__tests__/*.test.mjs
+      - run: node scripts/todo/build.mjs --check

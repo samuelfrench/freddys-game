@@ -9,6 +9,8 @@ on:
       - '**/*.md'
       - 'docs/**'
       - 'TODO*'
+      - 'scripts/todo/**'
+      - '.github/workflows/todo.yml'
 jobs:
   deploy:
     name: Deploy app
