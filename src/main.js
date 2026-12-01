@@ -4,6 +4,9 @@
  */
 
 import { Game } from './core/Game.js';
+import { installClientErrorTracking, reportClientError } from './utils/clientErrors.js';
+
+installClientErrorTracking();
 
 // Initialize game when DOM is ready
 document.addEventListener('DOMContentLoaded', async () => {
@@ -16,6 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         await game.init();
         game.start();
     } catch (error) {
+        reportClientError('JS Error');
         console.error('Failed to initialize game:', error);
         document.getElementById('loading-text').textContent = 'Failed to load game. Please refresh.';
     }

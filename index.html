@@ -505,6 +505,44 @@
             box-shadow: 0 0 20px rgba(233,69,96,0.5);
         }
 
+        #campaign-results {
+            width: min(28rem, calc(100% - 2rem));
+            max-height: calc(100% - 2rem);
+            margin: auto;
+            padding: clamp(1rem, 5vw, 2rem);
+            color: #fff;
+            background: #161219;
+            border: 1px solid #995660;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #campaign-results::backdrop {
+            background: rgba(0,0,0,0.8);
+        }
+
+        #campaign-results h2 {
+            color: #ffb0b3;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+        }
+
+        #campaign-results p {
+            margin: 0.75rem 0 1rem;
+        }
+
+        #campaign-results .menu-button {
+            width: 100%;
+            margin: 0.25rem 0;
+            padding: 12px;
+            color: #1b1017;
+        }
+
+        #play-campaign-btn.menu-button {
+            color: #fff;
+            background: transparent;
+            border: 1px solid #995660;
+        }
+
         #quality-toggle {
             position: fixed;
             top: 20px;
@@ -765,6 +803,13 @@
         <button class="menu-button" id="restart-btn">Restart Checkpoint</button>
         <button class="menu-button" id="restart-campaign-btn">Restart Campaign</button>
     </div>
+
+    <dialog id="campaign-results" aria-labelledby="campaign-results-title" aria-describedby="campaign-score">
+        <h2 id="campaign-results-title">Storm Shogun defeated</h2>
+        <p id="campaign-score"></p>
+        <button class="menu-button" id="retry-boss-btn" type="button" autofocus>Retry Storm Shogun</button>
+        <button class="menu-button" id="play-campaign-btn" type="button">Play campaign again</button>
+    </dialog>
 
     <script type="module" src="/src/main.js"></script>
 </body>

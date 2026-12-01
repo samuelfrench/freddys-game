@@ -46,7 +46,9 @@ describe('Game campaign level flow', () => {
         };
         game.uiManager = {
             showNotification: vi.fn(),
-            showDamageEffect: vi.fn()
+            showDamageEffect: vi.fn(),
+            showCampaignResults: vi.fn(),
+            hideCampaignResults: vi.fn()
         };
         game.audioSystem = {
             playSound: vi.fn()
@@ -180,6 +182,8 @@ describe('Game campaign level flow', () => {
 
         expect(game.levelSystem.isCampaignComplete()).toBe(true);
         expect(game.hasWon).toBe(true);
-        expect(game.uiManager.showNotification).toHaveBeenCalledWith('VICTORY! Storm Shogun defeated!');
+        expect(game.isPaused).toBe(true);
+        expect(game.inputManager.unlock).toHaveBeenCalled();
+        expect(game.uiManager.showCampaignResults).toHaveBeenCalledWith(2500);
     });
 });

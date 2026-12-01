@@ -188,8 +188,15 @@ export class Game {
             this.restartCampaign();
         });
 
+        const results = document.getElementById('campaign-results');
+        results.addEventListener('cancel', (event) => event.preventDefault());
+        results.addEventListener('click', (event) => event.stopPropagation());
+        document.getElementById('retry-boss-btn').addEventListener('click', () => this.restartFromCurrentLevel());
+        document.getElementById('play-campaign-btn').addEventListener('click', () => this.restartCampaign());
+
         // Pause on escape
         this.inputManager.onKeyDown('Escape', () => {
+            if (this.hasWon) return;
             if (this.isPaused) {
                 this.resume();
             } else {
@@ -482,22 +489,16 @@ export class Game {
         this.levelSystem.markBossDefeated();
         this.bossBattleActive = false;
         this.objectiveMarker?.hide();
-        this.victory('VICTORY! Storm Shogun defeated!');
-    }
-
-    victory(message = 'VICTORY! You reached the shrine!') {
         this.hasWon = true;
-        this.uiManager.showNotification(message);
+        this.isPaused = true;
+        this.inputManager.unlock();
         this.audioSystem.playSound('victory');
-
-        // Celebration pause
-        setTimeout(() => {
-            this.uiManager.showNotification(`Final Score: ${this.score}`);
-        }, 2000);
+        this.uiManager.showCampaignResults(this.score);
     }
 
     handleCombatResults(results) {
         // Handle enemy deaths
+        let bossDefeated = false;
         for (const death of results.enemyDeaths) {
             this.score += death.points;
             this.particleSystem.createDeathEffect(death.position);
@@ -505,16 +506,17 @@ export class Game {
             this.createTombstone(death.position, death.enemy.type);
 
             if (death.enemy === this.bossEnemy || (this.bossBattleActive && death.enemy.type === 'boss')) {
-                this.completeBossVictory();
+                bossDefeated = true;
             }
         }
+        if (bossDefeated) this.completeBossVictory();
 
         // Handle player damage
         if (results.playerDamage > 0) {
             this.uiManager.showDamageEffect();
             this.audioSystem.playSound('playerHit');
 
-            if (this.player.health <= 0) {
+            if (this.player.health <= 0 && !this.hasWon) {
                 this.gameOver();
             }
         }
@@ -612,6 +614,7 @@ export class Game {
 
     resume() {
         this.isPaused = false;
+        this.uiManager.hideCampaignResults();
         this.inputManager.lock();
         document.getElementById('pause-menu').classList.remove('visible');
     }
@@ -740,7 +743,7 @@ export class Game {
     gameOver() {
         this.uiManager.showNotification('GAME OVER');
         setTimeout(() => {
-            this.pause();
+            if (!this.hasWon) this.pause();
         }, 2000);
     }
 }

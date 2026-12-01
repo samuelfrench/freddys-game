@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+const baseURL = 'http://127.0.0.1:4737';
+
 export default defineConfig({
     testDir: './e2e',
     timeout: 60000,
@@ -12,15 +14,15 @@ export default defineConfig({
     workers: 1,
     reporter: 'list',
     use: {
-        baseURL: 'http://localhost:3000',
+        baseURL,
         trace: 'on-first-retry',
         video: 'on-first-retry',
         headless: true,
     },
     webServer: {
-        command: 'npm run dev',
-        url: 'http://localhost:3000',
-        reuseExistingServer: true,
+        command: 'BROWSER=none npm run dev -- --host 127.0.0.1 --port 4737 --strictPort',
+        url: baseURL,
+        reuseExistingServer: false,
         timeout: 30000,
     },
     projects: [
@@ -28,8 +30,9 @@ export default defineConfig({
             name: 'chromium',
             use: {
                 browserName: 'chromium',
+                channel: 'chrome',
                 launchOptions: {
-                    args: ['--use-gl=egl'] // Enable WebGL in headless mode
+                    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
                 }
             },
         },

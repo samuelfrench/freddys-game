@@ -2,7 +2,7 @@
  * E2E smoke tests for the three-level campaign flow.
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './gameTest.js';
 
 test.describe('Campaign Level Flow E2E', () => {
     test('transitions through beach and final boss levels with rendered 3D output', async ({ page }) => {
@@ -97,6 +97,7 @@ test.describe('Campaign Level Flow E2E', () => {
                 afterBeach,
                 abilityType: ability?.type,
                 bossDeaths: combatResults.enemyDeaths.filter((death) => death.enemy.type === 'boss').length,
+                score: game.score,
                 hasWon: game.hasWon,
                 campaignComplete: game.levelSystem.isCampaignComplete(),
                 bossStillPresent: game.aiSystem.getEnemies().some((enemy) => enemy.type === 'boss')
@@ -115,6 +116,27 @@ test.describe('Campaign Level Flow E2E', () => {
         expect(flow.bossStillPresent).toBe(false);
         expect(flow.hasWon).toBe(true);
         expect(flow.campaignComplete).toBe(true);
+
+        const results = page.getByRole('dialog', { name: 'Storm Shogun defeated' });
+        await expect(results.getByText(`Final score: ${flow.score.toLocaleString()}`)).toBeVisible();
+        await expect(results.getByRole('button', { name: 'Retry Storm Shogun' })).toBeFocused();
+        await results.getByRole('button', { name: 'Retry Storm Shogun' }).click();
+        await expect(results).toBeHidden();
+        const retry = await page.evaluate(() => {
+            const game = window.__GAME__;
+            const state = {
+                level: game.levelSystem.getCurrentLevel().id,
+                hasWon: game.hasWon,
+                bossRestored: game.bossEnemy.health === game.bossEnemy.maxHealth
+            };
+            game.handleAllyEnemyDefeated(game.bossEnemy);
+            return state;
+        });
+        expect(retry).toEqual({ level: 'storm-reef', hasWon: false, bossRestored: true });
+
+        await results.getByRole('button', { name: 'Play campaign again' }).click();
+        await expect(results).toBeHidden();
+        await expect(page.locator('#objective-line')).toContainText('Reach the forest shrine');
         expect(errors).toEqual([]);
     });
 
@@ -176,6 +198,7 @@ test.describe('Campaign Level Flow E2E', () => {
 
         await page.waitForFunction(() => window.__GAME__.hasWon === true, { timeout: 15000 });
         await expect(page.locator('#boss-panel')).not.toHaveClass(/visible/);
+        await expect(page.getByRole('dialog', { name: 'Storm Shogun defeated' })).toBeVisible();
 
         expect(errors).toEqual([]);
     });
@@ -219,5 +242,35 @@ test.describe('Campaign Level Flow E2E', () => {
 
         expect(layout.objective).toContain('Reach the forest shrine');
         expect(layout.abilityBar.bottom).toBeLessThanOrEqual(layout.minimap.top);
+
+        await page.evaluate(() => {
+            const game = window.__GAME__;
+            game.player.position.set(0, 1.7, -160);
+            game.checkGoal();
+            game.player.position.set(0, 1.7, -318);
+            game.checkGoal();
+            game.handleAllyEnemyDefeated(game.bossEnemy);
+        });
+        const panel = page.getByRole('dialog', { name: 'Storm Shogun defeated' });
+        await expect(panel).toBeVisible();
+        const bounds = await panel.boundingBox();
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(844);
+    });
+
+    test('queues the two fixed error events without error contents', async ({ page }) => {
+        await page.goto('/');
+        await page.waitForFunction(() => window.__GAME__?.isRunning);
+        const recorded = await page.evaluate(() => {
+            const first = window.dataLayer.length;
+            window.dispatchEvent(new ErrorEvent('error', { message: 'private detail' }));
+            window.dispatchEvent(new Event('unhandledrejection'));
+            return window.dataLayer.slice(first).map((entry) => [...entry]);
+        });
+        expect(recorded).toEqual([
+            ['event', 'JS Error', { event_category: 'Error' }],
+            ['event', 'Unhandled Rejection', { event_category: 'Error' }]
+        ]);
     });
 });

@@ -74,6 +74,7 @@ The game includes a comprehensive test suite covering:
 - AI behavior
 - Integration tests
 - Playwright browser tests for real-input campaign progression
+Run `npm run test:e2e` with Google Chrome installed. The suite uses a local software WebGL renderer.
 
 ```bash
 npm test              # Run all tests

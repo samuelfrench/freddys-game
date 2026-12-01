@@ -23,6 +23,8 @@ export class UIManager {
         this.bossTelegraphStatus = document.getElementById('boss-telegraph-status');
         this.damageOverlay = document.getElementById('damage-overlay');
         this.notification = document.getElementById('notification');
+        this.campaignResults = document.getElementById('campaign-results');
+        this.campaignScore = document.getElementById('campaign-score');
 
         // Ability slots
         this.abilitySlots = [
@@ -86,6 +88,15 @@ export class UIManager {
 
     updateScore() {
         this.scoreDisplay.textContent = `Score: ${this.game.score.toLocaleString()}`;
+    }
+
+    showCampaignResults(score) {
+        this.campaignScore.textContent = `Final score: ${score.toLocaleString()}`;
+        this.campaignResults.showModal();
+    }
+
+    hideCampaignResults() {
+        if (this.campaignResults.open) this.campaignResults.close();
     }
 
     updateWaveInfo() {

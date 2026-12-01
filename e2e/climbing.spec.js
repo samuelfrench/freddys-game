@@ -3,7 +3,7 @@
  * Tests the actual running game to verify stair climbing works correctly
  */
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from './gameTest.js';
 
 test.describe('Climbing System E2E', () => {
     test.beforeEach(async ({ page }) => {

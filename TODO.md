@@ -6,8 +6,7 @@
 
 ## Now
 
-- [ ] Emit browser error events for Traffic Report — Instrument the two event types and verify the first full post-release period. · _analytics_ · [details](docs/todo/analytics/client-error-events.md)
-- [ ] Show results after defeating Storm Shogun — Show the final score and offer checkpoint retry and campaign replay. · _product_ · [details](docs/todo/product/victory-panel.md)
+_None._
 
 ## Waiting on Sam
 
@@ -15,11 +14,11 @@ _None._
 
 ## Scheduled (by due date)
 
-_None._
+- [ ] Emit browser error events for Traffic Report — Read the existing Traffic Report once it includes the first full post-release day. · due 2026-12-04 · _analytics_ · [details](docs/todo/analytics/client-error-events.md)
 
 ## Next
 
-_None._
+- [ ] Show results after defeating Storm Shogun — Local desktop and mobile checks passed. Verify the panel on the deployed Fly revision. · _product_ · [details](docs/todo/product/victory-panel.md)
 
 ## Ideas
 
